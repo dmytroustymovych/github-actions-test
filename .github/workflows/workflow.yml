@@ -28,6 +28,7 @@ jobs:
 
       - name: Run tests with pytest
         run: |
+          export PYTHONPATH=$GITHUB_WORKSPACE
           pytest --cov=myapp --cov-fail-under=70 --cov-report=xml
 
       - name: Upload coverage report
@@ -36,3 +37,4 @@ jobs:
         with:
           name: coverage-report
           path: coverage.xml
+          
